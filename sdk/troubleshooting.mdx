@@ -86,15 +86,3 @@ target or presenting an instruction:
 
 A failure before the first useful step does not by itself identify a bad target, prompt, model, or
 service. Preserve the run evidence so the responsible layer can be diagnosed without guessing.
-
-## The SDK was destroyed
-
-`destroy()` is terminal for that installed SDK instance. Repeating `init()` after `destroy()` is
-ignored. Reload the full page to create a new instance. Adding the CDN script again in the same
-document is treated as a duplicate install and does not revive the destroyed instance.
-
-## Collect evidence before escalating
-
-Record the product URL, time, workspace, Test or Production context, SDK version, affected entity
-and version, relevant Network status, and the exact `[dubot]` console message. Avoid including the
-identity token, verification secret, customer content, or unnecessary personal data.
