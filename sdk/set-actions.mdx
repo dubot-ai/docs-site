@@ -1,0 +1,68 @@
+---
+title: "setActions"
+description: "Update client-side actions as users navigate your product"
+---
+
+Use `window.Dubot.setActions(actions)` when the functions your app can run depend on the
+current page, selection or permissions. If the same callbacks apply everywhere, register
+them once [during installation](/sdk/actions).
+
+**Each call replaces the entire list.** Include the actions you want to keep, even if you
+already supplied them to `init()`. Pass `[]` to remove all client-side actions.
+You do not need to reinitialize Dubot.
+
+## Make an action available on invoice pages
+
+Suppose **Open billing** is available everywhere, but **Show invoice details** should appear
+only while an invoice is open. This example uses your app’s router and invoice panel.
+Replace the tool IDs with the IDs of your registered callbacks.
+
+```js
+const noInput = { type: 'object', properties: {}, additionalProperties: false };
+
+const openBilling = {
+  tool_id: 'clientside_callback_open_billing',
+  input_schema: noInput,
+  execute: async () => {
+    await router.navigate('/settings/billing');
+    return { opened: true };
+  },
+};
+
+function syncActions(invoiceId) {
+  const actions = [openBilling];
+
+  if (invoiceId != null) {
+    actions.push({
+      tool_id: 'clientside_callback_show_invoice_details',
+      input_schema: noInput,
+      execute: async () => {
+        await invoicePanel.open(invoiceId);
+        return { opened: true };
+      },
+    });
+  }
+
+  window.Dubot.setActions(actions);
+}
+```
+
+Call `syncActions` with the current invoice ID [after initialization](/sdk/surfaces#wait-for-initialization)
+and again from your router or selection handler whenever the active invoice changes.
+Call it with `null` when the user leaves the invoice page.
+
+| Event | Call | Available callbacks |
+| --- | --- | --- |
+| Open the dashboard | `syncActions(null)` | Open billing |
+| View invoice 42 | `syncActions('42')` | Open billing, show details for 42 |
+| Switch to invoice 57 | `syncActions('57')` | Open billing, show details for 57 |
+| Leave invoices | `syncActions(null)` | Open billing |
+| Remove all callbacks | `window.Dubot.setActions([])` | None |
+
+## Verify the change
+
+In Test, ask for invoice details on an invoice page. Switch invoices and check that the next
+request opens the new invoice. Navigate away and confirm that only **Open billing** remains.
+
+The app still checks permissions when a callback runs. Publishing, skill assignment and
+confirmation policy stay in Dubot. Static Copilot card callbacks use a separate registry.

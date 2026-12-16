@@ -1,91 +1,64 @@
 ---
-title: "SDK surfaces"
-description: "Render wizards, open the Resource Center, and start Guidance"
+title: "Triggering experiences (advanced)"
+description: "Open an experience from a button, menu or application event"
 ---
+
+**Programmatic triggers are optional.** If your Copilot launcher or Wizard placement already
+appears where you want it, the [installation snippet](/sdk/quickstart) is enough.
+Use a trigger when your app should decide exactly when an experience starts.
+
+| When a user… | Call |
+| --- | --- |
+| Selects **Ask about this invoice** | [openCopilot](/sdk/open-copilot) to send a question and preload relevant skills |
+| Selects **Walk me through inviting a teammate** | [triggerGuidance](/sdk/trigger-guidance) to start a saved guide or a goal-based run |
+| Opens a dedicated assistant in a page | [renderAgent](#wizard-placement-modes) to mount a Wizard |
+
+## Wait for initialization
+
+The installation snippet loads the SDK asynchronously. Enable your custom controls after
+`init()` finishes. In the expanded snippet, replace the existing `window.Dubot.init(initParams);`
+inside the loader with the following code. Keep the rest of the loader intact.
+
+```js
+return window.Dubot.init(initParams).then(() => {
+  document.dispatchEvent(new Event('app:dubot-ready'));
+});
+```
+
+Register your listener before running the snippet. The event name belongs to your app.
+A resolved `init()` can still leave a placement unavailable, so check the result in Test.
+
+```js
+document.addEventListener('app:dubot-ready', () => {
+  const help = document.querySelector('#help');
+  if (!help) return;
+  help.addEventListener('click', () => window.Dubot.openCopilot());
+  help.disabled = false;
+}, { once: true });
+```
 
 ## Wizard placement modes
 
-`Dubot.renderAgent()` supports four presentation values:
-
-- `Bubble`
-- `InlineWizard`
-- `Sidebar`
-- `Fullscreen`
+Call `renderAgent()` with the published Wizard slug. Choose `Bubble`, `Sidebar`, `Fullscreen`
+or `InlineWizard`. If omitted, the SDK uses the mode set at initialization or defaults to
+`Bubble`. For inline placement, render the target element before calling the SDK.
 
 ```js
-window.Dubot.renderAgent({
-  slug: 'account-help',
-  presentationMode: 'Sidebar',
-});
+try {
+  await window.Dubot.renderAgent({
+    slug: 'billing-help',
+    presentationMode: 'InlineWizard',
+    selector: '#billing-assistant',
+  });
+} catch (error) {
+  console.error('Could not open the billing wizard', error);
+}
 ```
 
-If `presentationMode` is omitted, `init({ mode })` supplies the default; otherwise the SDK uses
-bubble. A selector applies only to `InlineWizard`.
+## Copilot
 
-Configured placements and programmatic rendering use the same current chat surface. Prefer
-configured page targeting when a wizard should appear automatically; use `renderAgent()` when
-the host owns the launch event.
-
-## Resource Center
-
-```js
-window.Dubot.openResourceCenter();
-window.Dubot.closeResourceCenter();
-```
-
-Programmatic open works when the published Resource Center trigger mode allows it. A mounted
-wizard sidebar takes precedence over the base Resource Center panel.
+See [openCopilot](/sdk/open-copilot) for opening the panel with or without an initial question.
 
 ## Guidance
 
-Start a published reviewed guide:
-
-```js
-const session = window.Dubot.triggerGuidance({
-  guideId: 'guide_invite_teammate',
-});
-```
-
-Or start a goal-based run with a clear stopping point:
-
-```js
-const session = window.Dubot.triggerGuidance({
-  goal: 'Open billing settings and point out where invoices can be downloaded. Do not download.',
-});
-```
-
-The returned session can be stopped and observed:
-
-```js
-cancelButton.addEventListener('click', () => session.stop());
-
-const outcome = await session.done;
-console.log(outcome.status, outcome.detail);
-```
-
-`done` resolves with `completed`, `stopped`, or `error`; it does not reject.
-
-## End-user MCP connections
-
-When the action channel is enabled and the user has a verified identity:
-
-```js
-const grants = await window.Dubot.listActionChannelGrants();
-window.Dubot.openActionChannelConnections();
-```
-
-The connections surface lets that end user review and revoke MCP grants for the current product
-identity.
-
-## Tear down
-
-```js
-window.Dubot.destroy();
-```
-
-`destroy()` removes placements, Resource Center, Guidance, action-channel presence, listeners,
-and queued runtime state. It is idempotent and terminal for that SDK instance. Reload the page
-to create a new instance.
-
-If a configured surface does not appear, use the
-[browser SDK troubleshooting matrix](/sdk/troubleshooting#when-nothing-appears).
+See [triggerGuidance](/sdk/trigger-guidance) for launch options, cancellation and outcomes.

@@ -161,14 +161,30 @@
         "groups": [
           {
             "group": "Start integrating",
-            "pages": ["integrations/overview", "sdk/quickstart", "sdk/troubleshooting"]
+            "pages": ["integrations/overview"]
           },
           {
             "group": "Browser SDK",
             "pages": [
-              "sdk/identity-context",
-              "sdk/actions",
-              "sdk/surfaces"
+              {
+                "group": "Installation",
+                "root": "sdk/quickstart",
+                "expanded": true,
+                "pages": ["sdk/actions", "sdk/identity-context"]
+              },
+              {
+                "group": "Triggering experiences (advanced)",
+                "root": "sdk/surfaces",
+                "expanded": true,
+                "pages": ["sdk/open-copilot", "sdk/trigger-guidance"]
+              },
+              "sdk/set-actions"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "sdk/troubleshooting"
             ]
           },
           {

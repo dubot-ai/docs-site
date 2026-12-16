@@ -1,0 +1,69 @@
+---
+title: "triggerGuidance"
+description: "Start a saved guide or describe a goal, then track the run"
+---
+
+Call `window.Dubot.triggerGuidance(options)` [after initialization](/sdk/surfaces#wait-for-initialization)
+with a signed-in user and a valid [identity token](/sdk/identity-context). Publish Guidance and
+any saved guide you want to use in Production.
+
+## Choose a starting point
+
+Pass exactly one of `guideId` or `goal`.
+
+| Option | Type | When to use it |
+| --- | --- | --- |
+| `guideId` | `string` | Follow a saved procedure. Copy the ID from the guide’s SDK snippet. |
+| `goal` | `string` | Let Guidance plan from the current page. Describe the result and where to stop. |
+| `runGoal` | `string` | Optional with `guideId` only. Supply details for this run without editing the saved guide. |
+| `originalRequest` | `string` | Optionally preserve the user's original wording when starting from a conversation. |
+
+## Start a saved guide
+
+Use the same guide for every team and supply the current team name when you know it.
+For a standard walkthrough, omit `runGoal`.
+
+```js
+const session = window.Dubot.triggerGuidance({
+  guideId: 'guide_invite_teammate',
+  runGoal: 'Use the Finance team. Stop before sending the invitation.',
+});
+```
+
+The guide and workspace determine who performs the interactions. A workspace configured
+for **Show** or **Do** takes precedence over the saved guide. With **Auto**, the guide’s
+mode applies when set. Otherwise the planner chooses.
+
+## Start from a goal
+
+Use a goal when the route depends on what the user currently sees.
+
+```js
+const session = window.Dubot.triggerGuidance({
+  goal: 'Find the invoice download button in Billing. Stop before downloading.',
+});
+```
+
+## Stop a run and read the result
+
+The call returns a session immediately. Keep it to stop the run or await its result.
+Use the following code with either example above.
+
+```js
+const stopButton = document.querySelector('#stop-guidance');
+const stop = () => session.stop();
+stopButton?.addEventListener('click', stop);
+try {
+  const result = await session.done;
+  console.log(result.outcome, result.detail);
+  if (result.outcome === 'failed') {
+    console.warn(result.code, result.detail);
+  }
+} finally {
+  stopButton?.removeEventListener('click', stop);
+}
+```
+
+`outcome` is `completed`, `stopped` or `failed`. Check it even when the promise resolves.
+For example, starting a second run while another is active can return a failed session.
+When available, `session.guidanceSessionId` identifies the run.
