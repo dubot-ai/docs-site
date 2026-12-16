@@ -1,0 +1,37 @@
+---
+title: "Publish and share a guide"
+description: "Launch a published guide from an email, help article, Copilot card or product button."
+---
+
+## Publish the version you tested
+
+1. [Test the draft](/guides/test-guide). Confirm that the [browser SDK](/sdk/quickstart) runs on the customer's starting page and that [Guidance is enabled](/guides/enable-guidance) in Production.
+2. In **Guidance → Guides**, open the guide. Select **Publish guide** for the first release or **Publish changes** for a revision. Saving a newer draft leaves the published steps in place.
+3. End your extension Test session before checking the customer experience.
+
+## Link from an email or help article
+
+Find the guide's slug under **Trigger this guide**. Add `?guide=` and the slug to the URL where the task begins in **your product**. For example, a button labeled “Show me where to invite a teammate” could open this URL:
+
+```text
+https://app.example.com/settings/team?guide=invite-a-teammate
+```
+
+If the URL already has a query string, append `&guide=invite-a-teammate`. For a hash router, use a URL such as `https://app.example.com/#/settings/team?guide=invite-a-teammate`.
+
+Once Dubot identifies the user and finds the published guide in that workspace, the walkthrough starts automatically. Label the link so customers know it will start a guide.
+
+<Warning>
+  Renaming a guide keeps its slug. Saving **Edit link slug** changes a published link immediately, even if other edits are still drafts. Old links stop launching the guide. Update emails, articles and in-app links that use the old slug.
+</Warning>
+
+## Choose another way to launch
+
+- **Copilot card**. In [Copilot](/guides/configure-resource-center), add the published guide to **All pages** or a page override and publish Copilot. Use a page override when the first step only makes sense on one page.
+- **Product button**. Use [triggerGuidance](/sdk/trigger-guidance) with the guide ID from the SDK snippet. The URL uses a slug and the SDK call uses an ID.
+
+## Verify the customer link
+
+Open the full link with a representative account. Check that the first step appears on the intended page and that the guide reaches the expected result. Then [find the run in Analytics](/guides/understand-analytics#check-one-guide).
+
+If the product opens without the guide, check the published slug, workspace and Guidance status. Try the link while signed in. If that works, check whether your sign-in redirect preserves the guide parameter and returns customers to the right page.

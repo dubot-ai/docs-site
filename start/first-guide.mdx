@@ -1,0 +1,35 @@
+---
+title: "Build your first guide"
+description: "Turn a help article into a walkthrough, then try it on a page in your product."
+---
+
+Pick a question customers ask when they already have your product open. For example, “Where do I invite a teammate?” Your first guide will take them to the invitation form and leave the decision to send with them.
+
+## Before you start
+
+Install the Dubot browser extension and sign in to Dubot and your product in the same browser profile. Use a test account that can open the invitation form. A [Test session](/guides/preview-with-browser-extension) can load Dubot temporarily while you try the guide. Customers will need the [browser SDK](/sdk/quickstart) on the pages they visit.
+
+Have two URLs ready. Replace these examples with your own.
+
+| URL | Example | What Dubot does there |
+| --- | --- | --- |
+| Public help article | `https://help.example.com/invite-a-teammate` | Reads the instructions and adds the page to Knowledge if needed |
+| Product start URL | `https://app.example.com/settings/team` | Opens the page where the customer begins |
+
+## Create a guide from an article
+
+1. Open **Guidance → Guides → New guide**. Expand **From a link**, paste the **help article** URL and select **Create guide**.
+2. Wait for **Page added to Knowledge** or **Page already in Knowledge**. Check the article title. If it's the wrong page, choose **Open in Knowledge** to inspect it before you continue.
+3. Enter the **Product start URL** and select **Walk it in your product**. On the team settings page, follow the walkthrough and check which button opens the invitation form.
+4. Stop before sending an invitation. Review the draft in **Guides**. Give it a title like “Open the invite form” and remove any account-specific details or unnecessary steps. Select **Save draft**.
+5. [Test the saved guide](/guides/test-guide) from team settings. You're done when the right form opens and no invitation has been sent.
+
+<Tip>
+  If the article already exists in **Knowledge**, open it and choose **Turn into a guide**. You can also [start from a description](/guides/create-guide) without an article.
+</Tip>
+
+## Put it in front of customers
+
+Once the draft works, [publish and share the guide](/guides/share-guide). Try the link as a customer outside Test, then [open the guide's analytics](/guides/understand-analytics#check-one-guide) to find your run.
+
+Want customers to find the same article and ask follow-up questions? [Set up Copilot](/start/first-value) on the team settings page.

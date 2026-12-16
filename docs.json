@@ -69,8 +69,8 @@
         "tab": "Using Dubot",
         "groups": [
           {
-            "group": "Overview",
-            "pages": ["index", "sdk/architecture", "start/first-value"]
+            "group": "Get started",
+            "pages": ["index", "start/first-guide", "start/first-value", "sdk/architecture"]
           },
           {
             "group": "Understand Dubot",
@@ -127,12 +127,15 @@
                 ]
               },
               {
-                "group": "Guidance",
+                "group": "Guides and Guidance",
                 "root": "product/guidance",
                 "expanded": false,
                 "pages": [
                   "guides/enable-guidance",
+                  "guides/create-guide",
                   "guides/write-guidance-guides",
+                  "guides/test-guide",
+                  "guides/share-guide",
                   "guides/review-guidance-run"
                 ]
               }

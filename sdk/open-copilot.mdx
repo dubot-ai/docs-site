@@ -7,6 +7,16 @@ Use `window.Dubot.openCopilot(options?)` when your own UI should open Copilot. C
 Copilot for the target page and select **Programmatic** in its trigger settings if your app
 provides the launch button. Call the method [after initialization](/sdk/surfaces#wait-for-initialization).
 
+## Send a question from a link
+
+On a page with Copilot configured, add `copilot-message` with a URL-encoded question. The link opens Copilot and sends the question automatically. Use a generic question and keep personal or confidential details out of the URL.
+
+```text
+https://app.example.com/settings/team?copilot-message=How%20do%20I%20invite%20a%20teammate%3F
+```
+
+To start a walkthrough directly, [use a guide link](/guides/share-guide).
+
 ## Open the panel
 
 For a general **Help** button, let the user decide what to ask.

@@ -1,0 +1,31 @@
+---
+title: "Test a saved guide"
+description: "Play a draft as yourself, check customer handoffs and fix steps before publishing."
+---
+
+Use **Test** on a saved guide to play that draft. Use the [workspace Test session](/guides/preview-with-browser-extension) to check the wider experience, such as whether a Copilot card appears on the right page.
+
+<Warning>
+  The extension loads a Test version of Dubot. You are still signed in to the underlying product as yourself. Use a sandbox or disposable records. Ending Test does not undo changes you make in the product.
+</Warning>
+
+## Play the draft
+
+1. Sign in to Dubot and your product in the browser profile with the Dubot extension installed.
+2. Open **Guidance → Guides**, select the guide and choose **Save draft** if you made changes.
+3. Select **Test**. In **Test this guide as me**, enter the **Target URL** where a customer would start. Select **Start guide**.
+4. Follow the steps. Check that the highlighted control is visible and clickable. Pause and ask a question, then choose **Resume** when you're ready to continue.
+5. Check the actual page. For the [invitation example](/start/first-guide), the email field should be visible, the form empty and the invitation unsent.
+
+## Test a second time
+
+Try a different starting state. For example, leave the invitation form open. Check that the guide recognizes the form and doesn't ask you to open it again. If customers have fewer permissions than you do, repeat the test with a representative account.
+
+| What you see | What to check |
+| --- | --- |
+| The page opens at sign-in | Sign in first, then restart Test with the intended URL. |
+| A different button is highlighted | Use the visible button label and the name of its section in the step. Open **Edit in the extension** to review the target on the page. |
+| The guide stops after navigation | Check that Dubot loads on the destination page and that the same account can access it. |
+| The guide goes too far | Stop the run. Review **Show** or **Do**, remove the unwanted step and make the handoff explicit. |
+
+Save your edits and repeat the failed case. When both starting states work, [publish the guide and verify the live link](/guides/share-guide).
