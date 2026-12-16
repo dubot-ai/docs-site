@@ -10,11 +10,11 @@ Dubot has three MCP use cases. They are intentionally separate.
   Wizard, or Guidance experience. Use this page only when an AI client is part of the workflow.
 </Info>
 
-| Service | Audience | Access | Server URL | Status |
-| --- | --- | --- | --- | --- |
-| Documentation MCP | Anyone reading these docs | Public, read-only | `https://docs.dubot.ai/mcp` | <Badge color="green" size="sm">Available</Badge> |
-| Authoring MCP | A Dubot workspace member | OAuth plus workspace grant | `https://app.dubot.ai/mcp` | Requires a workspace grant; confirm client access with Dubot |
-| Action channel | A customer-product end user | OAuth plus signed product identity and a live tab | `https://mcp.dubot.ai/{workspace-slug}` | <Badge color="yellow" size="sm">Controlled rollout</Badge> |
+| Service | Audience | Access | Server URL |
+| --- | --- | --- | --- |
+| Documentation MCP | Anyone reading these docs | Public, read-only | `https://docs.dubot.ai/mcp` |
+| Authoring MCP | A Dubot workspace member | OAuth plus workspace grant | `https://app.dubot.ai/mcp` |
+| Action channel | A customer-product end user | OAuth plus signed product identity and a live tab | `https://mcp.dubot.ai/{workspace-slug}` |
 
 Tokens, grants, tools, and consent are not interchangeable across these services.
 
@@ -112,10 +112,8 @@ Confirm-gated calls render an in-product Accept or Decline prompt. Completed cal
 action toast and remain subject to the published action version, input schema, response mask, and
 customer-side permissions.
 
-<Info>
-  The action channel is a controlled-rollout feature. Confirm workspace enablement, identity
-  enforcement, resume behavior, and supported client before giving the URL to end users.
-</Info>
+Before sharing the URL, verify signed identity and test that the connection resumes in the
+intended AI client.
 
 ## Do not cross the boundaries
 

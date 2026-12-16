@@ -46,7 +46,7 @@ const session = window.Dubot.triggerGuidance({
 });
 ```
 
-Or start a goal-based run in a controlled evaluation:
+Or start a goal-based run with a clear stopping point:
 
 ```js
 const session = window.Dubot.triggerGuidance({
@@ -67,7 +67,7 @@ console.log(outcome.status, outcome.detail);
 
 ## End-user MCP connections
 
-When the controlled-rollout action channel is enabled and the user has a verified identity:
+When the action channel is enabled and the user has a verified identity:
 
 ```js
 const grants = await window.Dubot.listActionChannelGrants();

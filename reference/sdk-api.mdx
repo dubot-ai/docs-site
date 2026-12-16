@@ -87,8 +87,8 @@ The returned session has `stop()`, optional `guidanceSessionId`, and a `done` pr
 resolves to an outcome containing `{ status, detail }`, where `status` is `completed`, `stopped`,
 or `error` and `detail` is a string.
 `done` resolves on failure as well; inspect its status instead of relying on a rejection.
-`stop()` returns `void`. Goal-based runs require workspace enablement and a controlled evaluation;
-see [Guidance availability and guide compatibility](/product/guidance).
+`stop()` returns `void`. For help choosing a guide or a goal,
+see [Guidance](/product/guidance).
 
 ## End-user MCP action channel
 
@@ -99,7 +99,7 @@ see [Guidance availability and guide compatibility](/product/guidance).
 
 These methods return no grants or no-op when the SDK does not have both `userId` and
 `identityToken`.
-They belong to the [controlled-rollout end-user action channel](/integrations/mcp#end-user-action-channel).
+They belong to the [end-user action channel](/integrations/mcp#end-user-action-channel).
 
 Each grant contains string fields `id`, `clientId`, `clientName`, `workspaceId`, `sub`, and
 `createdAt`. An empty list alone does not distinguish no grants from a rejected HTTP request;
