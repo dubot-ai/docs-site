@@ -166,6 +166,7 @@
           {
             "group": "Browser SDK",
             "pages": [
+              "sdk/architecture",
               {
                 "group": "Installation",
                 "root": "sdk/quickstart",
