@@ -41,6 +41,13 @@ the schema and unlocks publishing; an unregistered callback remains unavailable 
   />
 </Frame>
 
+## Verify registration
+
+1. Open the page where your app registers the callback. In Dubot, open the matching [client-side action](/guides/create-action).
+2. Confirm that the observed input schema matches your code. If it is missing, compare the registered `tool_id` with the action and check that the page loaded the correct workspace.
+3. Test with a harmless request. For the billing example, verify that the billing page actually opens. The example's `opened: true` only tells you that the callback returned.
+4. If the callback disappears after navigation, inspect the list passed to [setActions](/sdk/set-actions). Include every callback that should still be available.
+
 ## Replace callbacks when page state changes
 
 For actions that depend on the current route or selection, use [setActions](/sdk/set-actions)

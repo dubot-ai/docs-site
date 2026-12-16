@@ -9,8 +9,8 @@ client-side actions and programmatic triggers for a basic installation.
 
 ## 1. Copy the installation snippet
 
-In **Workspace settings**, find **Installation snippet** under the active client token.
-Copy the full snippet into the shared layout for the pages where you want Dubot to appear.
+In **Workspace settings**, find **SDK Installation** and copy the **Installation snippet** under the active client token. Choose **Long view** to inspect the code or **Compact** to collapse it.
+Paste the full snippet into the shared layout for the pages where you want Dubot to appear.
 Run it once per page load, after your app knows who is signed in. In a single-page app,
 keep the SDK mounted across route changes.
 
@@ -108,6 +108,10 @@ ready to repeat the check in Production.
 If you use Session API actions, run a read-only action in Test. In the Network panel,
 check that the request reaches the expected API endpoint and succeeds for the signed-in
 user. Confirm the result appears in Dubot.
+
+## Verify a guide after installation
+
+End any extension Test session. Sign in to your product with a representative account and open a [published guide link](/guides/share-guide). Check that the first step appears, follow the guide to its stopping point and find the run under [Analytics → Live](/guides/understand-analytics#check-one-guide). If the app opens without the guide, [check the URL and workspace](/sdk/troubleshooting#a-guide-link-opens-the-app-without-starting).
 
 ## Where to go next
 

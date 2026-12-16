@@ -53,36 +53,17 @@ over. The customer can complete the step or choose the offered handoff.
 Reviewed guides are the more predictable customer-facing path. Goal-based Guidance should be
 evaluated with clear constraints and a safe stopping condition before broader use.
 
-## Reviewed guide steps
+## Choose who acts
 
-| Step | What it does |
-| --- | --- |
-| Message | Explains context without acting |
-| Perform | Executes a reviewed interaction such as a click |
-| Indicate | Highlights a target and waits for the customer, a Next action, or a timeout |
-| Ask | Pauses for a choice or free-text response |
+Use **Show the user** to let the customer perform the task. Use **Do it for the user** when Dubot should perform some steps and hand control back for others.
 
-<Note>
-  Check who should perform each interaction. In **Show**, the customer carries out the steps.
-  In **Do**, Dubot can act up to a planned handoff. Keep customer decisions with the customer.
-</Note>
-
-<Frame caption="An Indicate step keeps the target, instruction, Skip option, and Stop control visible.">
-  <img
-    src="/assets/product/guidance-reviewed-guide.png"
-    alt="A reviewed guide waiting for the customer to complete a highlighted step"
-  />
-</Frame>
-
-The browser extension can help author guides from a real workflow. Captured interactions remain
-review material until you save and publish the guide.
+In [Guide stages](/guides/write-guidance-guides#edit-guide-stages), use **Explain** for a tip the customer can advance with **Next**, **Guide** for an action they must take and **Automate** for an action Dubot performs and verifies. **Automate** requires **Do it for the user**.
 
 ## Runtime controls
 
 - The progress bar shows the goal and current step. Open the progress strip to see the checklist.
 - Choose **Pause** to ask a question or give feedback. Choose **Resume** when ready to continue.
 - Choose **Stop** to end the walkthrough. Changes already made in your product remain in place.
-- Indicate steps include a visible target, instruction, and Skip option.
 - Guidance can pause for customer input rather than guessing.
 - A run that crosses a hard navigation can resume after the SDK initializes on the next page.
 - Reduced-motion and screen-reader behavior are part of the SDK surface.

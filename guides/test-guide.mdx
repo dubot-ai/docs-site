@@ -12,10 +12,16 @@ Use **Test** on a saved guide to play that draft. Use the [workspace Test sessio
 ## Play the draft
 
 1. Sign in to Dubot and your product in the browser profile with the Dubot extension installed.
-2. Open **Guidance → Guides**, select the guide and choose **Save draft** if you made changes.
+2. Open **Guides**, select the guide and choose **Save draft** if you made changes.
 3. Select **Test**. In **Test this guide as me**, enter the **Target URL** where a customer would start. Select **Start guide**.
 4. Follow the steps. Check that the highlighted control is visible and clickable. Pause and ask a question, then choose **Resume** when you're ready to continue.
 5. Check the actual page. For the [invitation example](/start/first-guide), the email field should be visible, the form empty and the invitation unsent.
+
+## Fix a step that fails
+
+Return to **Details → Guide stages**. If the guide highlights the wrong button, change **What should happen?** to name the section and control. If it advances too soon, change **How do we know it worked?** to describe the result you can see. For example, use “The invitation form shows an empty email field” instead of “The user clicked Invite.”
+
+For a **Guide** stage, [check the required user action](/guides/write-guidance-guides#edit-guide-stages). If a control is hard to identify even with a specific description, ask a developer to [check its accessible name and behavior](/sdk/prepare-ui-for-guidance).
 
 ## Test a second time
 
@@ -24,7 +30,7 @@ Try a different starting state. For example, leave the invitation form open. Che
 | What you see | What to check |
 | --- | --- |
 | The page opens at sign-in | Sign in first, then restart Test with the intended URL. |
-| A different button is highlighted | Use the visible button label and the name of its section in the step. Open **Edit in the extension** to review the target on the page. |
+| A different button is highlighted | Use the visible button label and the name of its section in the step. Update the stage in **Details**, save and replay it. |
 | The guide stops after navigation | Check that Dubot loads on the destination page and that the same account can access it. |
 | The guide goes too far | Stop the run. Review **Show** or **Do**, remove the unwanted step and make the handoff explicit. |
 

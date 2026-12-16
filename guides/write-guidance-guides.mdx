@@ -32,6 +32,8 @@ Most failed guides miss one of those. The wording of the request is rarely the p
   </Step>
 </Steps>
 
+If a control looks right but never responds, [check how your UI exposes it to Guidance](/sdk/prepare-ui-for-guidance).
+
 ## Write the request
 
 In [New guide](/guides/create-guide), describe what you want the customer to accomplish. You can use the same request in Copilot if you plan to [save a run](/guides/review-guidance-run).
@@ -83,11 +85,24 @@ Review each field before you publish.
 | --- | --- |
 | Title | The job in the customer's words, verb first. The generated title can describe the run's last recovery step. |
 | Start condition | Where the guide begins, in general terms, with a fallback: "User is editing any content in the editor. If not, open Content first." Replace any page IDs. |
-| Trigger phrases | Eight to twelve real ways customers ask, including symptoms ("backdrop not showing"). The default is a single copy of the title. |
-| Guide body | Three to five short steps, one per control, plus the stop rule. Remove recovery steps and restore any step the generator skipped. |
+| Trigger phrases | Enter one customer question per line. Include the words customers actually use, such as “Where can I add a teammate?” |
+| Goal | Describe the end state and any action the customer should own. |
 
-Then [test the draft](/guides/test-guide) with the questions it should answer and two that it shouldn't. It should start
-for the first set only.
+## Edit guide stages
+
+Open the guide's **Details** tab. Under **Guide stages**, select **Add stage** or edit an existing stage. Choose who moves the task forward.
+
+| Stage | Who acts | Example |
+| --- | --- | --- |
+| **Explain** | Dubot explains or points something out. The customer presses **Next**. | Point out where the team member list appears. |
+| **Guide** | Dubot waits for the customer to perform a required action. | Ask the customer to click **Invite teammate**. |
+| **Automate** | Dubot performs the action and checks the result. Requires **Do it for the user**. | Open the team settings page for the customer. |
+
+For each stage, fill in **What should happen?** and **How do we know it worked?**. Give the second field a visible result, such as “The invitation form is open and the email field is empty.”
+
+For a **Guide** stage, use **Add user action** to specify at least one required action. Choose **Action type** and describe **What must the user do?**. Use **When is this required?** for a condition, such as “Only if the invitation form is closed.”
+
+Select **Save draft**, then [test the guide](/guides/test-guide). After publishing, try a matching question and an unrelated question in Copilot to check the trigger phrases.
 
 ## Expected result
 

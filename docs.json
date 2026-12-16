@@ -187,6 +187,7 @@
           {
             "group": "Support",
             "pages": [
+              "sdk/prepare-ui-for-guidance",
               "sdk/troubleshooting"
             ]
           },

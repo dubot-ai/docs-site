@@ -70,6 +70,13 @@ outcomes. See [Recover or roll back configuration](/operate/recovery) before cha
 - For a stale Copilot card, confirm its referenced guide, article, callback, or connector is
   still available, then republish Copilot.
 
+## A guide link opens the app without starting
+
+1. Open the [guide link](/guides/share-guide) while signed in. Check that the starting page loads the SDK for the workspace where you published the guide.
+2. Compare the slug in the original link with **Trigger this guide**. The `guide` URL parameter takes the slug. The [SDK method](/sdk/trigger-guidance) takes a guide ID.
+3. Verify that the guide and Guidance configuration are both published. If the link only works when you're already signed in, check the destination and query parameters your app preserves through sign-in.
+4. Look in [guide analytics](/guides/understand-analytics#check-one-guide) under **Live**. If a run started but couldn't activate a control, [check the control's name and behavior](/sdk/prepare-ui-for-guidance).
+
 ## Guidance stops before the first useful step
 
 Retry the same safe Test goal once. If it fails again with the same message before selecting a
@@ -78,10 +85,12 @@ target or presenting an instruction:
 1. End the Test session so its temporary token is revoked.
 2. Confirm the saved Guidance draft, attached knowledge, and target URL are still the intended
    inputs.
-3. Open **Guidance → Analytics** and inspect the failed run timeline instead of relying only on its
+3. Open **Guides → Analytics** and inspect the failed run timeline instead of relying only on its
    generated theme or aggregate outcome.
-4. Record the exact time, environment, workspace, goal, page URL, and visible error before
-   escalating.
+
+## Collect evidence before escalating
+
+Record the exact time, environment, workspace, goal, page URL, and visible error before escalating.
 
 A failure before the first useful step does not by itself identify a bad target, prompt, model, or
 service. Preserve the run evidence so the responsible layer can be diagnosed without guessing.
