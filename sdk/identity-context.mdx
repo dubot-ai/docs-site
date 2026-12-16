@@ -22,7 +22,7 @@ import jwt from 'jsonwebtoken';
 
 const identityToken = jwt.sign(
   {
-    sub: currentUser.id,
+    sub: String(currentUser.id),
     exp: Math.floor(Date.now() / 1000) + 60 * 60,
   },
   process.env.DUBOT_IDENTITY_VERIFICATION_SECRET,
@@ -35,7 +35,7 @@ browser:
 
 ```js
 await window.Dubot.init({
-  userId: currentUser.id,
+  userId: String(currentUser.id),
   email: currentUser.email,
   identityToken,
 });

@@ -6,8 +6,8 @@ description: "Compose agent behavior from reusable context and governed product 
 
 ## Capabilities are the composition layer
 
-Capabilities are Dubot's reusable bundles of context. Attach them to a wizard or to the Resource
-Center Agent, then compose the active experience from the bundles it needs. Each capability has an
+Open **Skills** in the dashboard to manage capabilities. Each capability bundles reusable context
+for a Wizard or the Copilot agent. Each has an
 agent prompt, a model-facing description, and a priority. Priority controls ordering when several
 capabilities contribute context.
 
@@ -16,7 +16,7 @@ capabilities contribute context.
 | Skill | Reusable guidance and, when configured, actions |
 | Product domain | Product knowledge; it may also define a knowledge scope |
 | Security | Security guidance |
-| Brand voice | Voice and communication guidance |
+| Voice | Voice and communication guidance |
 
 Delivery is configured per capability:
 
@@ -35,13 +35,13 @@ is the only capability type that carries Session API actions and client-side cal
 ## Actions are catalog contracts
 
 Actions define the governed operation contract. They are included in a Skill capability;
-publishing an action alone does not attach it to a wizard or the Resource Center Agent. The
+publishing an action alone does not attach it to a wizard or the Copilot Agent. The
 end-user MCP channel has separate action enablement.
 
 ```text
 action catalog
   -> Skill capability
-    -> wizard or Resource Center Agent
+    -> wizard or Copilot Agent
       -> available in that customer experience
 ```
 
@@ -105,5 +105,5 @@ product operation and prepare Session API action candidates for this review.
 Follow [Create an action](/guides/create-action),
 [Add actions with the browser extension](/guides/add-actions-with-extension), or
 [Create and publish a capability](/guides/create-capability) for the authoring workflows. See
-[SDK actions](/sdk/actions) for host integration and
+[Optional client-side actions](/sdk/actions) for host integration and
 [Governance and security](/trust/governance-security) for the trust boundary.
