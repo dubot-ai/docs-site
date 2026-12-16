@@ -66,11 +66,11 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Using Dubot",
         "groups": [
           {
-            "group": "Start here",
-            "pages": ["index", "start/first-value"]
+            "group": "Overview",
+            "pages": ["index", "sdk/architecture", "start/first-value"]
           },
           {
             "group": "Understand Dubot",
@@ -166,7 +166,6 @@
           {
             "group": "Browser SDK",
             "pages": [
-              "sdk/architecture",
               {
                 "group": "Installation",
                 "root": "sdk/quickstart",
