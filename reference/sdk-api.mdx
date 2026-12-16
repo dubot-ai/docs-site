@@ -37,8 +37,13 @@ responses; resolution does not prove identity acceptance or successful rendering
 | `resourceCenterCallbacks` | array | Initial complete static-card callback set |
 | `context` | object | Flat scalar session context, approximately 2 KB maximum |
 
-The client token is read from the SDK script URL and is not an `init()` option.
-All other initialization options are optional. Omitting `mode` defaults programmatic rendering
+The [installation snippet](/sdk/quickstart#how-fetchfn-works) wraps this method.
+Its local `Dubot.init()` accepts `clientToken` to build the script URL and `fetchFn`
+to run Session API requests. Configure both in the snippet. The loaded SDK reads the
+token from the script URL, and the wrapper removes `fetchFn` before calling
+`window.Dubot.init()`.
+
+Omitting `mode` defaults programmatic rendering
 to `bubble`; configured placements keep their own presentation.
 
 An identical repeated call does not remount placements. A new token with otherwise unchanged
