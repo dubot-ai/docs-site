@@ -4,15 +4,8 @@ sidebarTitle: "Enable Guidance"
 description: "Configure and publish Guidance for a workspace"
 ---
 
-<Badge color="yellow" size="sm">Requires workspace enablement</Badge>
-
 Guidance has one workspace-level configuration. Publishing that configuration turns Guidance on
 for the workspace. Reviewed guides keep their own draft and publish lifecycle.
-
-<Note>
-  If Guidance does not appear in the workspace navigation, it is not available for that
-  organization yet. Contact Dubot before planning an implementation around it.
-</Note>
 
 ## Before you start
 
@@ -60,7 +53,7 @@ for the workspace. Reviewed guides keep their own draft and publish lifecycle.
   </Step>
   <Step title="Verify Production">
     Start the same safe journey against the Production installation. Confirm that the published
-    guide and its Guidance dependency both work before linking the guide from the Resource Center.
+    guide and its Guidance dependency both work before linking the guide from Copilot.
   </Step>
 </Steps>
 
@@ -84,7 +77,7 @@ Enabling Guidance publishes the configuration used by the Guidance runtime. It a
 start goal-based Guidance and reviewed guides for the workspace. It does not publish every
 reviewed guide automatically.
 
-If a Resource Center card launches a guide, the card is ready only when the Resource Center, the
+If a Copilot card launches a guide, the card is ready only when Copilot, the
 guide, and Guidance are all published for the same environment.
 
 ## Update or disable Guidance
@@ -104,4 +97,4 @@ See [Guidance](/product/guidance) for runtime behavior and
 collecting a representative run, follow
 [Turn a Guidance run into a guide](/guides/review-guidance-run). If Guidance fails to start or
 uses stale configuration, follow
-[Troubleshoot the browser SDK](/sdk/troubleshooting#resource-center-or-guidance-is-incomplete).
+[Troubleshoot the browser SDK](/sdk/troubleshooting#copilot-or-guidance-is-incomplete).

@@ -1,0 +1,65 @@
+---
+title: "Architecture overview"
+description: "How Dubot delivers the SDK, runs experiences in your product and records activity"
+---
+
+Dubot delivers the browser SDK from a CDN. The SDK runs inside your application and calls
+Cloudflare Workers for configuration, chat and Guidance. When a customer uses a Session API
+action, your application makes the authenticated request directly to your API.
+
+<Frame caption="The admin plane groups the services Dubot manages, including analytics and monitoring. The boxes show responsibilities, not physical hosting locations.">
+  <img
+    src="/assets/sdk-architecture.svg"
+    alt="The CDN delivers the SDK to the browser. Cloudflare Workers serve published configuration, chat and Guidance, and forward telemetry to Dubot. The browser’s event bridge connects directly to customer APIs."
+  />
+</Frame>
+
+## CDN delivery
+
+The [installation snippet](/sdk/quickstart) loads the SDK from
+`cdn.dubot.ai/js-sdk/dubot.js`. Your public client token identifies the workspace.
+Dubot uses it to select the SDK version, so a release can reach your users without
+a change to the script URL in your application.
+
+## Configuration and Cloudflare Workers
+
+Your team configures Copilot, Wizards, Guidance and actions in the Dubot dashboard.
+The admin plane manages SDK releases and workspace configuration separately. For example,
+you can publish a new guide without releasing a new SDK.
+
+When the SDK starts, it requests the configuration for the current environment.
+[Test uses saved drafts and Production uses published versions](/operate/publishing).
+The SDK applies page rules and renders the matching experiences in the browser.
+
+Cloudflare Workers serve the configuration, stream chat responses and coordinate Guidance.
+During a walkthrough, the Guidance runtime determines the next step and the SDK shows it
+on the page or performs the approved interaction.
+
+## Authenticated actions
+
+Suppose a customer asks Copilot to look up an invoice. For a Session API action, the SDK
+passes the action ID and inputs to the event bridge in your installation snippet.
+
+1. The bridge looks up the HTTP method and endpoint in the published action registry.
+2. Your [`fetchFn`](/sdk/quickstart#how-fetchfn-works) sends the request using the customer’s session.
+3. Your API checks the customer’s permissions. The bridge returns the result so Copilot can continue.
+
+Your app supplies the API credentials. The [Dubot identity token](/sdk/identity-context)
+identifies the user to Dubot. It does not grant access to your API.
+
+## Logging and analytics
+
+Cloudflare Workers collect events from the SDK and the services handling each request.
+Dubot uses two kinds of data to answer different questions.
+
+| Data | What it helps you understand |
+| --- | --- |
+| Product activity | Which experiences customers opened, which actions succeeded and where Guidance runs stopped. Your team can review these in [Analytics and activity](/guides/understand-analytics). |
+| Operational telemetry | Whether the SDK loaded, which version was running and whether an error occurred. Dubot uses these signals to monitor reliability and investigate failures. |
+
+When a customer reports a missing invoice, start with the action record to see whether the
+API call succeeded. If Copilot never appeared, start with the [SDK loading checks](/sdk/troubleshooting).
+
+## Next step
+
+[Install the browser SDK](/sdk/quickstart) and verify the first experience on a Test page.

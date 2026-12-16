@@ -4,18 +4,11 @@ sidebarTitle: "Discover actions"
 description: "Record a product workflow and turn captured calls into reviewed actions"
 ---
 
-<Badge color="yellow" size="sm">Controlled rollout</Badge>
-
 Action Discovery observes a workflow in a signed-in product and proposes Session API actions from
 the calls it sees. The recording is evidence for an author. It does not publish an action or make
 the action available to an agent by itself.
 
-<Info>
-  Browser-extension action discovery is available only to selected workspaces. Confirm access and
-  the intended Test environment with Dubot before following this workflow.
-</Info>
-
-<Frame caption="A controlled-rollout recording captures one product workflow, submits the observed calls for analysis, and hands candidate actions to Dubot for review.">
+<Frame caption="A recording captures one product workflow, submits the observed calls for analysis, and hands candidate actions to Dubot for review.">
   <video
     controls
     playsInline
@@ -79,7 +72,7 @@ Open each candidate in **Actions** and check the contract before saving it in Te
     available to an experience until a Skill carries them.
   </Step>
   <Step title="Attach the Skill to an experience">
-    Add the Skill to the wizard or Resource Center Agent that needs the operation. Choose its
+    Add the Skill to the wizard or Copilot Agent that needs the operation. Choose its
     delivery behavior separately from the action's execution policy.
   </Step>
   <Step title="Test success and failure paths">
@@ -105,7 +98,7 @@ correct, publish, attach, and test the dependency chain, the action is offered o
 experience and its safe success and failure cases appear in Activity.
 
 See [Capabilities and actions](/product/capabilities-actions) for the object model,
-[SDK actions](/sdk/actions) for host execution, and
+[Optional client-side actions](/sdk/actions) for host execution, and
 [Preview and publish safely](/operate/publishing) for publishing rules. Use
 [Recover or roll back configuration](/operate/recovery) if the discovered contract proves unsafe
 or unreliable after launch.

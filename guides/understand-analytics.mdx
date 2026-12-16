@@ -4,13 +4,13 @@ description: "Move from workspace trends to the conversation, run, or call that 
 ---
 
 Dubot separates the workspace-level Overview from the activity attached to each product object.
-Use Overview to find a pattern, then open the relevant Wizard, Guidance theme, Resource Center
+Use Overview to find a pattern, then open the relevant Wizard, Guidance theme, Copilot
 conversation, action, or capability to diagnose it.
 
 ## Start with Overview
 
-Open **Overview** and choose 7, 30, or 90 days. Depending on the features enabled and available
-data, the page can show:
+Open **Overview** and choose 7, 30, or 90 days. Depending on the available data,
+the page can show:
 
 - sessions, median turns, resolution rate, and unique users;
 - action success, errors, latency, and action health;
@@ -35,9 +35,9 @@ zero activity.
 | --- | --- | --- |
 | **Wizard → Activity** | Conversation and transcript | What the customer asked, what the agent used, and how the session ended |
 | **Guidance → Analytics** | Theme, session, and run timeline | Which journeys complete, stop, error, or go quiet, and at which step |
-| **Resource Center → Analytics** | Opens, viewers, card clicks, searches, chats, and conversation detail | Whether people open the panel and which help path they use |
+| **Copilot → Analytics** | Opens, viewers, card clicks, searches, chats, and conversation detail | Whether people open the panel and which help path they use |
 | **Action → Activity** | Calls, outcome, user, agent, duration, and failure detail | Whether a specific operation is reliable and available |
-| **Capability → Activity** | Calls from the actions in that capability | Whether the attached bundle is being used successfully |
+| **Skills → Select a skill → Activity** | Calls from the actions in that capability | Whether the attached bundle is being used successfully |
 
 For an action, open **Activity** to compare its success rate, latency, and recent calls. Filter the
 list before opening the failed or slow record that needs investigation.
@@ -81,17 +81,6 @@ list before opening the failed or slow record that needs investigation.
 
 Guidance outcomes include completed, stopped, error, abandoned, and active. Review the run timeline
 before changing a guide based only on its aggregate completion rate.
-
-<Note>
-  Resource Center Analytics does not retain the customer's search or question text as an aggregate
-  metric. Ask conversation detail is available separately to authorized workspace users.
-</Note>
-
-<Warning>
-  Product activity is operational evidence, not a contractual security or compliance audit log.
-  Confirm retention, export, access, and compliance requirements from the current customer
-  agreement and security materials.
-</Warning>
 
 See [Preview and publish safely](/operate/publishing) for the version model. When the evidence
 identifies a live configuration problem, use

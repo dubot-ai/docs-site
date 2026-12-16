@@ -46,7 +46,7 @@ over. The customer can complete the step or choose the offered handoff.
 | Mode | Input | Use when |
 | --- | --- | --- |
 | Reviewed guide | A published guide id | The journey and its expected steps have been authored and reviewed |
-| Goal-based Guidance | A free-text goal | A controlled evaluation needs the runtime to reason over the current page |
+| Goal-based Guidance | A free-text goal | The next steps depend on what is visible on the current page |
 
 Reviewed guides are the more predictable customer-facing path. Goal-based Guidance should be
 evaluated with clear constraints and a safe stopping condition before broader use.
@@ -60,13 +60,10 @@ evaluated with clear constraints and a safe stopping condition before broader us
 | Indicate | Highlights a target and waits for the customer, a Next action, or a timeout |
 | Ask | Pauses for a choice or free-text response |
 
-<Warning>
-  **Indicate is currently Test-only.** You can author, save, and test an Indicate step, but the
-  current product will not publish a guide that contains one. This is a platform compatibility
-  gate, not something an individual workspace can unlock by upgrading its SDK. Keep the guide as
-  a draft until Production supports the richer guide format. Do not change Indicate to Perform
-  merely to bypass the gate because Perform would take the customer-owned action.
-</Warning>
+<Note>
+  Check who should perform each interaction. In **Show**, the customer carries out the steps.
+  In **Do**, Dubot can act up to a planned handoff. Keep customer decisions with the customer.
+</Note>
 
 <Frame caption="An Indicate step keeps the target, instruction, Skip option, and Stop control visible.">
   <img
@@ -76,8 +73,7 @@ evaluated with clear constraints and a safe stopping condition before broader us
 </Frame>
 
 The browser extension can help author guides from a real workflow. Captured interactions remain
-review material until the guide is saved and, when its step types are Production-compatible,
-published.
+review material until you save and publish the guide.
 
 ## Runtime controls
 
@@ -102,10 +98,8 @@ on the page.
 ## Configure and publish
 
 The Guidance area contains the reserved Guidance configuration, reviewed guides, and Activity.
-Production can run only published Guidance configuration and published guides. A Resource Center
-guide card should not be treated as ready until its guide can be published and its Guidance
-dependency works in the target environment. A draft guide containing Indicate steps can be tested,
-but it cannot currently become a Production Resource Center destination.
+Production can run only published Guidance configuration and published guides. Before adding a guide card to
+Copilot, publish the guide and verify that it starts in the target environment.
 
 Follow [Enable Guidance](/guides/enable-guidance) to configure the workspace, test a representative
 walkthrough, and turn Guidance on. Then follow
@@ -113,4 +107,4 @@ walkthrough, and turn Guidance on. Then follow
 publish it as reusable help.
 
 Developers can start Guidance through `Dubot.triggerGuidance()`. See
-[SDK surfaces](/sdk/surfaces) for the supported call shapes.
+[Triggering experiences](/sdk/surfaces) for the supported call shapes.

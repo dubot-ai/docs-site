@@ -3,27 +3,25 @@ title: "Integration overview"
 description: "Connect Dubot to a browser product, identity, product actions, and existing support"
 ---
 
+See the [architecture overview](/sdk/architecture) for how the browser SDK, Cloudflare Workers
+and your own APIs work together.
+
 ## The minimum browser integration
 
-Most Dubot experiences need four things:
-
-1. the CDN script with a public client token;
-2. a stable signed-in user id;
-3. a server-minted identity token when signed identities are enabled;
-4. customer-owned code for the context and actions that experience needs.
-
-Start with the [SDK quickstart](/sdk/quickstart).
+Start with [Installation](/sdk/quickstart). The workspace snippet loads the SDK and
+initializes it for the signed-in user. Add [client-side actions](/sdk/actions) only when
+Dubot needs to call your application code. [Programmatic triggers](/sdk/surfaces) are optional.
 
 ## Choose only the integration needed
 
 | Need | Integration |
 | --- | --- |
-| Render a wizard, Guidance, or Resource Center | Browser SDK |
+| Display Copilot, a Wizard or Guidance | Browser SDK |
 | Supply current account or page state | `init({ context })` and `setContext()` |
-| Run page-local behavior | Client-side callbacks |
+| Change the available callbacks as users navigate | [setActions](/sdk/set-actions) |
 | Call the customer's authenticated API | Session API action plus customer-owned executor |
 | Configure Dubot from an AI client | Authoring MCP |
-| Let an end user call approved actions from their AI client | Controlled-rollout MCP action channel |
+| Let an end user call approved actions from their AI client | MCP action channel |
 | Handoff from a support platform | Customer-specific support integration |
 
 ## Support-platform handoff

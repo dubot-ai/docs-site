@@ -11,12 +11,9 @@ different levels of review.
 | Public Help Center crawl | Searchable workspace knowledge | Open **Knowledge → Add source** |
 | Document upload | Searchable workspace knowledge | Open **Knowledge → Add source** |
 | Dashboard form | A versioned action or capability draft | Use the relevant dashboard area with an editing role |
-| Browser-extension recording | Candidate actions and guide evidence | Requires provisioned extension access from Dubot |
-| Product Crawler | Product connection and discovery evidence | Requires a controlled rollout arranged with Dubot |
-| Authoring MCP | Versioned Test drafts from an authorized AI client | Requires OAuth and a workspace grant; confirm client access with Dubot |
-
-If a product area or editing control is missing, ask your workspace Admin or Dubot contact to
-confirm access before planning the workflow.
+| Browser-extension recording | Candidate actions and guide evidence | Install the Dubot browser extension |
+| Product Crawler | Product connection and discovery evidence | Open **Actions → Product crawler** |
+| Authoring MCP | Versioned Test drafts from an authorized AI client | Requires OAuth and a workspace grant |
 
 ## Knowledge ingestion
 
@@ -42,15 +39,10 @@ Automatically proposed actions should remain marked for review until a person ha
 operation, model-facing description, input schema, response mask, and runtime policy.
 
 See [Add actions with the browser extension](/guides/add-actions-with-extension) for the
-controlled-rollout recording and review workflow.
+recording and review workflow.
 
 ## Guide authoring
 
 The browser extension can record product interactions for a reviewed guide. The resulting guide
 uses typed steps such as message, perform, indicate, and ask. A recording is authoring evidence,
 not a permission to replay every captured interaction.
-
-<Info>
-  Product Crawler and browser-extension authoring are controlled-rollout workflows. Confirm
-  account access and the intended test environment with Dubot before planning around them.
-</Info>

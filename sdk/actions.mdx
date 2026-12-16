@@ -1,12 +1,15 @@
 ---
-title: "SDK actions"
+title: "Optional client-side actions"
 description: "Register host callbacks and understand the Session API execution boundary"
 ---
+
+Skip this step if Dubot only needs to display configured experiences or answer questions.
 
 ## Register client-side callbacks
 
 Use client-side callbacks for operations that belong to the current page, such as navigation or
-updating in-memory application state.
+updating in-memory application state. Define your callbacks before the installation snippet.
+Add `actions: actions,` to the snippet’s options object alongside `userId`. The example uses your app’s `router`.
 
 ```js
 const actions = [
@@ -23,16 +26,10 @@ const actions = [
     },
   },
 ];
-
-await window.Dubot.init({
-  userId: currentUser.id,
-  identityToken,
-  actions,
-});
 ```
 
 The callback must also have a reviewed, published governance envelope in Dubot and be reachable
-through a Skill capability attached to the wizard.
+through a skill attached to the Wizard or Copilot agent.
 
 The action detail shows whether the callback has been observed from the SDK. Registration supplies
 the schema and unlocks publishing; an unregistered callback remains unavailable at runtime.
@@ -46,25 +43,13 @@ the schema and unlocks publishing; an unregistered callback remains unavailable 
 
 ## Replace callbacks when page state changes
 
-`setActions()` uses full-set replacement semantics. Pass every callback that should be available
-after the call.
-
-```js
-window.Dubot.setActions([
-  openBillingAction,
-  currentInvoice ? markInvoiceReviewedAction : null,
-].filter(Boolean));
-```
-
-A callback omitted from the new set becomes unavailable to the assistant on the next turn.
+For actions that depend on the current route or selection, use [setActions](/sdk/set-actions)
+after initialization. Pass the complete list of callbacks that should remain available.
 
 ## Execute Session API actions
 
-<Info>
-  The customer-owned Session API executor is currently delivered and reviewed during integration;
-  it is not yet a stable self-service public API. Confirm its request and registry contract with
-  Dubot before implementing the first authenticated operation.
-</Info>
+The [installation snippet](/sdk/quickstart) includes the first-party event bridge. Session API
+actions use that bridge and do not need an entry in `actions`.
 
 Session API actions are authored in Dubot with a method, endpoint, input schema, response mask,
 risk, and execution policy. The runtime boundary is deliberate:
@@ -78,9 +63,8 @@ SDK requests { tool_id, input }
           -> SDK continues the assistant turn
 ```
 
-The SDK bundle does not receive an arbitrary destination from the model and should not own the
-customer application's credentials. Dubot provides the first-party executor pattern during
-integration so the customer's engineering team can review and ship it with the application.
+The bridge looks up the published endpoint by tool ID and runs the request through your app’s
+[`fetchFn`](/sdk/quickstart#how-fetchfn-works). Keep credentials in your application.
 
 ## Confirmation and outcomes
 
@@ -92,22 +76,18 @@ Every action has an `auto` or `confirm` execution policy.
 - Errors return a bounded failure result and appear in action activity.
 - Response masks limit which returned fields reach the assistant.
 
-## Resource Center callbacks are separate
+## Copilot callbacks are separate
 
-A static Resource Center card can run a host callback without advertising that callback as an
-assistant tool:
+A static Copilot card can run a host callback without advertising that callback as an
+assistant tool. Define this array before the snippet and add `resourceCenterCallbacks,` to its options.
 
 ```js
-await window.Dubot.init({
-  userId: currentUser.id,
-  identityToken,
-  resourceCenterCallbacks: [
-    {
-      id: 'clientside_callback_contact_support',
-      execute: () => supportMessenger.open(),
-    },
-  ],
-});
+const resourceCenterCallbacks = [
+  {
+    id: 'clientside_callback_contact_support',
+    execute: () => supportMessenger.open(),
+  },
+];
 ```
 
 `resourceCenterCallbacks` and `actions` are intentionally separate registries.

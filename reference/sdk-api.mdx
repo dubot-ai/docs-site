@@ -18,7 +18,7 @@ The CDN script installs one browser global: `window.Dubot`.
 
 ### `init(options?)`
 
-Initializes identity, configuration, placements, Resource Center, Guidance resume, analytics, and
+Initializes identity, configuration, placements, Copilot, Guidance resume, analytics, and
 the optional action channel.
 
 Returns `Promise<void>`. Await it before programmatic launches. Missing client tokens,
@@ -28,7 +28,7 @@ responses; resolution does not prove identity acceptance or successful rendering
 
 | Option | Type | Notes |
 | --- | --- | --- |
-| `userId` | `string` | Required for identified sessions and user-attributed analytics; omitted or empty means anonymous |
+| `userId` | `string` or `number` | Required for identified sessions and user-attributed analytics; omitted or empty means anonymous |
 | `email` | `string` | Optional identity attribution |
 | `identityToken` | `string` | Required when signed identity is enforced and for the end-user action channel; server-minted HS256 JWT with `sub = userId` |
 | `mode` | `bubble`, `inline`, `sidebar`, or `fullscreen` | Default for programmatic wizard rendering |
@@ -37,8 +37,13 @@ responses; resolution does not prove identity acceptance or successful rendering
 | `resourceCenterCallbacks` | array | Initial complete static-card callback set |
 | `context` | object | Flat scalar session context, approximately 2 KB maximum |
 
-The client token is read from the SDK script URL and is not an `init()` option.
-All other initialization options are optional. Omitting `mode` defaults programmatic rendering
+The [installation snippet](/sdk/quickstart#how-fetchfn-works) wraps this method.
+Its local `Dubot.init()` accepts `clientToken` to build the script URL and `fetchFn`
+to run Session API requests. Configure both in the snippet. The loaded SDK reads the
+token from the script URL, and the wrapper removes `fetchFn` before calling
+`window.Dubot.init()`.
+
+Omitting `mode` defaults programmatic rendering
 to `bubble`; configured placements keep their own presentation.
 
 An identical repeated call does not remount placements. A new token with otherwise unchanged
@@ -46,7 +51,7 @@ options refreshes identity in place. Other changed options can restart initializ
 complete intended configuration when reinitializing; `init()` is not a partial-update method.
 See [token renewal and account changes](/sdk/identity-context#renew-an-identity-token).
 
-## Wizards and Resource Center
+## Wizards and Copilot
 
 The two presentation fields use different public values:
 
@@ -57,9 +62,9 @@ The two presentation fields use different public values:
 
 | Method | Returns | Behavior |
 | --- | --- | --- |
-| `renderAgent({ slug, presentationMode?, selector? })` | `void` | Starts rendering a Wizard; `slug` is required and inline mode needs a matching `selector`. Fetching and mounting continue asynchronously; errors appear in the console or surface |
-| `openResourceCenter()` | `void` | Opens the mounted Resource Center when its trigger state allows it; has no effect when no Resource Center is mounted |
-| `closeResourceCenter()` | `void` | Closes the mounted Resource Center; has no effect when none is mounted |
+| `renderAgent({ slug, presentationMode?, selector?, message? })` | `Promise<void>` | Mounts a Wizard. Supply a matching selector for inline rendering. An optional message starts the chat. Await the call to catch rendering failures. |
+| [`openCopilot({ message?, skills? })`](/sdk/open-copilot) | `void` | Opens Copilot. Call without arguments, send a first message, preload published skill slugs, or combine both options. |
+| `closeCopilot()` | `void` | Closes the mounted Copilot panel. |
 
 These methods use the current environment's configuration: the saved draft in a browser-extension
 Test session, or the published version in Production. They do not publish configuration.
@@ -68,27 +73,27 @@ Test session, or the published version in Production. They do not publish config
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `setActions(actions)` | `void` | Replaces the complete client-side callback set; pass `[]` to remove all callbacks |
+| [`setActions(actions)`](/sdk/set-actions) | `void` | Replaces the complete client-side callback set; pass `[]` to remove all callbacks |
 | `setContext(context)` | `void` | Replaces the complete flat scalar context map; pass `{}` to clear it. Nested values and overflow are dropped with a console warning |
 
 Each action has `tool_id: string`, `input_schema: object`, and
-`execute(input): unknown | Promise<unknown>`. Each static Resource Center callback has `id: string`
-and `execute(): unknown | Promise<unknown>`. See [SDK actions](/sdk/actions) for complete examples
+`execute(input): unknown | Promise<unknown>`. Each static Copilot callback has `id: string`
+and `execute(): unknown | Promise<unknown>`. See [Optional client-side actions](/sdk/actions) for complete examples
 and the separate governance requirements.
 
 ## Guidance
 
 | Method | Description |
 | --- | --- |
-| `triggerGuidance({ guideId })` | Starts a published reviewed guide |
+| `triggerGuidance({ guideId, runGoal? })` | Starts a saved guide with optional details for this run |
 | `triggerGuidance({ goal })` | Starts a goal-based run |
 
-The returned session has `stop()`, optional `guidanceSessionId`, and a `done` promise that
-resolves to an outcome containing `{ status, detail }`, where `status` is `completed`, `stopped`,
-or `error` and `detail` is a string.
-`done` resolves on failure as well; inspect its status instead of relying on a rejection.
-`stop()` returns `void`. Goal-based runs require workspace enablement and a controlled evaluation;
-see [Guidance availability and guide compatibility](/product/guidance).
+Choose one of `goal` and `guideId`. Either form can include `originalRequest` to preserve
+the user's wording. See [triggerGuidance](/sdk/trigger-guidance) for examples.
+
+The session exposes `stop()`, an optional `guidanceSessionId` and a `done` promise.
+Read `result.outcome` after awaiting `session.done`. It can be `completed`, `stopped`
+or `failed`. The result also includes `detail` and can include a failure `code`.
 
 ## End-user MCP action channel
 
@@ -99,7 +104,6 @@ see [Guidance availability and guide compatibility](/product/guidance).
 
 These methods return no grants or no-op when the SDK does not have both `userId` and
 `identityToken`.
-They belong to the [controlled-rollout end-user action channel](/integrations/mcp#end-user-action-channel).
 
 Each grant contains string fields `id`, `clientId`, `clientName`, `workspaceId`, `sub`, and
 `createdAt`. An empty list alone does not distinguish no grants from a rejected HTTP request;

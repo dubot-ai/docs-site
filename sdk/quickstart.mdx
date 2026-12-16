@@ -1,129 +1,118 @@
 ---
-title: "SDK quickstart"
-description: "Install and initialize the Dubot browser SDK"
+title: "Installation"
+description: "Install the browser SDK and verify your first experience"
 ---
 
-<Info>
-  The browser SDK is distributed from Dubot's CDN. It is not published as an npm package.
-</Info>
+The installation snippet loads the SDK from Dubot’s CDN, connects your app to the workspace
+and calls `Dubot.init()`. Configured experiences can appear automatically. You can skip
+client-side actions and programmatic triggers for a basic installation.
 
-## Before you begin
+## 1. Copy the installation snippet
 
-You need:
+In **Workspace settings**, find **Installation snippet** under the active client token.
+Copy the full snippet into the shared layout for the pages where you want Dubot to appear.
+Run it once per page load, after your app knows who is signed in. In a single-page app,
+keep the SDK mounted across route changes.
 
-- a Dubot workspace;
-- its public client token;
-- a saved Test configuration or a published Production configuration to verify;
-- an approved origin for the customer application;
-- a stable signed-in user id;
-- a server-minted identity token if the workspace observes or enforces signed identities.
+## 2. Identify the user
 
-## 1. Add the script
-
-Place the stable SDK entry on every page where Dubot may render.
-
-```html
-<script
-  src="https://cdn.dubot.ai/js-sdk/dubot.js?clientToken=YOUR_CLIENT_TOKEN"
-  crossorigin="anonymous"
-></script>
-```
-
-The client token belongs in the script URL. It is not an argument to `Dubot.init()`.
-`crossorigin="anonymous"` preserves useful SDK error details for telemetry.
-The script above runs before the next script in the page. If your application loads it
-asynchronously, wait for its `load` event before calling `window.Dubot`.
-
-## 2. Initialize for the signed-in user
-
-```html
-<script type="module">
-  await window.Dubot.init({
-    userId: currentUser.id,
-    email: currentUser.email,
-    identityToken: identityTokenFromYourBackend,
-    context: {
-      plan: currentUser.plan,
-      workspace_role: currentUser.role,
-    },
-  });
-</script>
-```
-
-Only pass context needed by the experience. Context values must be strings, numbers, or booleans.
-`currentUser` and `identityTokenFromYourBackend` represent values from your authenticated
-application; obtain them before this code runs. Omit `identityToken` only when your workspace
-permits unsigned sessions. See [Identity and context](/sdk/identity-context) for server signing.
-
-`init()` returns a promise. Await it before a programmatic launch. A resolved promise alone is
-not proof that configuration loaded: expected setup failures are logged to the browser console.
-Complete the verification checks below.
-
-## 3. Publish and match a surface
-
-A configured placement mounts automatically when its page rules match. You can also render a
-published wizard programmatically after initialization:
+Edit the `Dubot.init()` call at the bottom of the copied snippet. Keep the generated
+`clientToken` and replace `'REPLACE_WITH_USER_ID'` with your app’s stable user ID.
+Here is an example for a signed-in user with a server-minted identity token.
 
 ```js
-window.Dubot.renderAgent({
-  slug: 'billing-help',
-  presentationMode: 'Bubble',
+Dubot.init({
+  clientToken: 'YOUR_CLIENT_TOKEN',
+  userId: String(currentUser.id),
+  identityToken: identityTokenFromYourBackend,
+  email: currentUser.email,
+  context: { plan: currentUser.plan },
+  fetchFn: function (url, opts) {
+    opts.credentials = 'include';
+    return fetch(url, opts);
+  }
 });
 ```
 
-For an inline wizard, supply a selector:
+Use this call inside the snippet. It replaces the example call already there.
+Email and context are optional. Omit `identityToken` only when your workspace and
+experience support unsigned sessions. See [Identity and context](/sdk/identity-context)
+for server-side signing and renewal.
 
-```html
-<div id="billing-assistant"></div>
+If Dubot needs to run functions in your app, add [optional client-side actions](/sdk/actions)
+to the same options object.
 
-<script type="module">
-  // Run after the awaited init() call in your application setup.
-  window.Dubot.renderAgent({
-    slug: 'billing-help',
-    presentationMode: 'InlineWizard',
-    selector: '#billing-assistant',
-  });
-</script>
-```
+## How fetchFn works
 
-To open a published Resource Center programmatically:
+**Keep the default if your API uses session cookies and needs no extra headers.**
+You can also leave it unchanged if you don’t use Session API actions.
+
+When a Session API action runs, the snippet’s event bridge looks up the published
+action by ID, builds the request and calls `fetchFn(url, opts)` in your app.
+For example, opening an invoice can run a GET request using the same session as
+your invoice page. The default sets `credentials: 'include'` so the browser can
+send eligible cookies. Normal cookie and CORS rules still apply.
+
+| Value | What the bridge expects |
+| --- | --- |
+| `url` | The action endpoint with path values and query parameters filled in. |
+| `opts` | Fetch options with the HTTP method, headers and any request body. Preserve these when adding authentication. |
+| Return value | A `Promise<Response>`. Return the original response, including on HTTP errors. The bridge reads the status and body. |
+
+The snippet keeps `fetchFn` in your app and removes it before calling `window.Dubot.init()`.
+Your app authenticates the request to your API. The SDK receives the action result.
+The Dubot `identityToken` identifies the user to Dubot and serves a separate purpose.
+
+### Use your app’s authentication
+
+If your API uses bearer tokens, define a function like this before the snippet and replace
+the default `fetchFn` field with `fetchFn: fetchSessionAction`. This example assumes your API
+uses the same origin as the page. For a separate API host, check against its exact trusted
+origin instead. Use your app’s own `getAccessToken()` to read the current token on each call.
 
 ```js
-window.Dubot.openResourceCenter();
+async function fetchSessionAction(url, opts) {
+  const endpoint = new URL(url, window.location.href);
+  if (endpoint.origin !== window.location.origin) {
+    throw new Error('Unexpected API origin');
+  }
+
+  const headers = new Headers(opts.headers);
+  headers.set('Authorization', 'Bearer ' + await getAccessToken());
+  return fetch(endpoint, { ...opts, headers });
+}
 ```
 
-To start a published reviewed guide:
+For cookie authentication with CSRF protection, keep the origin check, replace the
+Authorization line with your app’s CSRF header (for example,
+`headers.set('X-CSRF-Token', getCsrfToken())`) and retain `credentials: 'include'`
+in the fetch options. If your app already has a fetch wrapper that handles authentication,
+you can pass it directly as `fetchFn` when it accepts the same arguments and returns
+an unread `Response`.
+
+## 3. Verify the installation
+
+Save a Copilot configuration or Wizard placement in Test. Open a matching page on an approved
+origin in a [Test session](/guides/preview-with-browser-extension). Check the launcher or placement,
+then inspect the SDK in your browser console.
 
 ```js
-window.Dubot.triggerGuidance({ guideId: 'guide_invite_teammate' });
+console.log(window.Dubot.version);
+console.log(window.Dubot.getState().initProps?.userId);
 ```
 
-## 4. Verify the integration
+Confirm the ID matches the current user and open the experience. If it does not appear,
+check [SDK troubleshooting](/sdk/troubleshooting). Publish the configuration when you are
+ready to repeat the check in Production.
 
-In the browser console:
+If you use Session API actions, run a read-only action in Test. In the Network panel,
+check that the request reaches the expected API endpoint and succeeds for the signed-in
+user. Confirm the result appears in Dubot.
 
-```js
-window.Dubot.version;
-window.Dubot.getState();
-```
+## Where to go next
 
-Check that:
-
-- `version` identifies the deployed SDK build rather than a local `dev` build;
-- `initProps.userId` matches the signed-in user;
-- `initProps.verified` reflects whether an identity token was supplied, not whether the server
-  accepted its signature;
-- the expected placement or Resource Center appears on a matching page;
-- Test shows the latest saved configuration and Production shows only the published version;
-- a deliberately invalid origin or identity fails as expected.
-
-<Warning>
-  The client token is public. The identity-verification secret is not. Never mint end-user tokens
-  in browser code or include the secret in the page bundle.
-</Warning>
-
-If the surface does not appear, follow [Troubleshoot the browser SDK](/sdk/troubleshooting).
-Continue with [Identity and context](/sdk/identity-context) and [SDK actions](/sdk/actions).
+- [Triggering experiences (advanced)](/sdk/surfaces) lets your own buttons open Copilot or start Guidance.
+- [setActions](/sdk/set-actions) updates the available callbacks as users move between pages.
 
 ## Before Production
 
@@ -131,7 +120,7 @@ Continue with [Identity and context](/sdk/identity-context) and [SDK actions](/s
 - Configure the [Content Security Policy destinations](#content-security-policy) for the features
   and brand assets you use.
 - Initialize only after the application knows the signed-in user and has obtained a fresh
-  server-minted identity token.
+  server-minted identity token when required.
 - Send only the context and callbacks required by the active experience.
 - Verify one allowed case and deliberately rejected origin, identity, and action case.
 
